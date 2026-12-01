@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STREET LAW • Diritto in 60 Secondi</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM & VARIABILI (High-Contrast Gaming Theme - Zero Muri di Testo)
+       ========================================================================== */
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F1F5F9;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border-subtle: #CBD5E1;
+
+      --brand-primary: #2563EB;
+      --brand-dark: #1E3A8A;
+      --brand-soft: #EFF6FF;
+
+      --gold-bg: #FEF3C7;
+      --gold-border: #F59E0B;
+      --gold-text: #92400E;
+
+      --green-bg: #DCFCE7;
+      --green-border: #16A34A;
+      --green-text: #14532D;
+
+      --orange-bg: #FFEDD5;
+      --orange-border: #EA580C;
+      --orange-text: #7C2D12;
+
+      --red-bg: #FEE2E2;
+      --red-border: #DC2626;
+      --red-text: #7F1D1D;
+
+      --sky-bg: #E0F2FE;
+      --sky-border: #0284C7;
+      --sky-text: #0C4A6E;
+
+      --purple-bg: #F3E8FF;
+      --purple-border: #9333EA;
+      --purple-text: #581C87;
+
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Verdana, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      min-height: 52px;
+      border-radius: var(--radius-lg);
+      font-weight: 800;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    /* ==========================================================================
+       2. HEADER & HUD GAMIFICATION
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid #E2E8F0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0.65rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1E3A8A, #2563EB);
+      color: #FFFFFF;
+      font-size: 1.55rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: #0F172A;
+    }
+
+    .brand-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .hud-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      border: 2px solid;
+    }
+
+    .pill-cards {
+      background: var(--gold-bg);
+      border-color: var(--gold-border);
+      color: var(--gold-text);
+    }
+
+    .pill-xp {
+      background: var(--brand-soft);
+      border-color: #93C5FD;
+      color: var(--brand-dark);
+    }
+
+    .btn-download {
+      background: #16A34A;
+      color: #FFFFFF;
+      border: 2px solid #14532D;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.82rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-download:hover {
+      background: #15803D;
+    }
+
+    /* ==========================================================================
+       3. CONTAINER & TAB BAR PRINCIPALE (3 MODALITÀ LIBERE)
+       ========================================================================== */
+    .main-container {
+      max-width: 1060px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.1rem 1rem 3rem;
+      flex: 1;
+    }
+
+    .control-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 0.55rem 0.85rem;
+    }
+
+    .freedom-note {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: 12px;
+      border: 2px solid var(--border-subtle);
+      gap: 4px;
+    }
+
+    .mode-btn {
+      min-height: 38px;
+      padding: 0.35rem 0.8rem;
+      border: none;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .mode-btn.active {
+      background: #0F172A;
+      color: #FFFFFF;
+    }
+
+    .mode-btn.turbo.active {
+      background: #DC2626;
+      color: #FFFFFF;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .nav-tab {
+      background: var(--bg-card);
+      border: 3px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 0.8rem 0.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      text-align: center;
+    }
+
+    .nav-tab:hover {
+      border-color: #93C5FD;
+      color: var(--text-main);
+    }
+
+    .nav-tab.active {
+      background: var(--brand-primary);
+      border-color: var(--brand-dark);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .tab-title {
+      font-size: 0.94rem;
+      font-weight: 900;
+    }
+
+    .tab-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    .view-panel {
+      display: none;
+      animation: popIn 0.2s ease-out;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       4. TAB 1: CARTE POTERE (4 SCHEDE - UNA PER VOLTA)
+       ========================================================================== */
+    .cards-stage {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .cards-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .card-counter-pill {
+      background: var(--brand-soft);
+      border: 2px solid #93C5FD;
+      color: var(--brand-dark);
+      font-size: 0.88rem;
+      font-weight: 900;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    .btn-ghost {
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 0.5rem 0.95rem;
+      min-height: 44px;
+      font-size: 0.84rem;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      border-color: var(--brand-primary);
+      background: var(--brand-soft);
+    }
+
+    .btn-ghost:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .deck-dots {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .deck-dot {
+      min-height: 44px;
+      border-radius: 12px;
+      border: 3px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .deck-dot {
+      min-height: 48px;
+      border-radius: 12px;
+      border: 3px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .deck-dot.unlocked {
+      background: var(--gold-bg);
+      border-color: var(--gold-border);
+      color: var(--gold-text);
+    }
+
+    .deck-dot.current {
+      background: var(--brand-primary);
+      border-color: var(--brand-dark);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .deck-dot.current.unlocked {
+      background: #D97706;
+      border-color: #78350F;
+      color: #FFFFFF;
+    }
+
+    .power-card {
+      background: var(--bg-card);
+      border: 4px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem 1.35rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.1rem;
+      transition: transform 0.2s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .power-card.unlocked {
+      border: 4px solid var(--gold-border);
+      background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 35%);
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.22);
+    }
+
+    .pcard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pcard-era {
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      border: 2px solid var(--border-subtle);
+    }
+
+    .power-card.unlocked .pcard-era {
+      background: var(--gold-bg);
+      border-color: var(--gold-border);
+      color: var(--gold-text);
+    }
+
+    .pcard-status {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: var(--text-muted);
+    }
+
+    .power-card.unlocked .pcard-status {
+      color: #D97706;
+    }
+
+    .pcard-hero {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .pcard-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: var(--bg-soft);
+      border: 2px solid var(--border-subtle);
+      font-size: 2.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .power-card.unlocked .pcard-avatar {
+      background: var(--gold-bg);
+      border-color: var(--gold-border);
+    }
+
+    .pcard-name {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #0F172A;
+    }
+
+    /* Micro-domanda lampo sulla carta bloccata */
+    .unlock-gate {
+      background: var(--bg-soft);
+      border: 2px dashed #94A3B8;
+      border-radius: var(--radius-lg);
+      padding: 1.1rem;
+    }
+
+    .gate-q {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #1E293B;
+      margin-bottom: 0.8rem;
+      text-align: center;
+    }
+
+    .gate-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .gate-opt {
+      background: #FFFFFF;
+      border: 3px solid #93C5FD;
+      color: var(--brand-dark);
+      font-size: 0.94rem;
+      padding: 0.75rem 0.5rem;
+      min-height: 56px;
+    }
+
+    .gate-opt:hover {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+    }
+
+    .gate-nudge {
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--orange-text);
+      text-align: center;
+      display: none;
+    }
+
+    /* 3 Pillole Ultra-Corte + Frase-Bomba */
+    .pills-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .stat-pill-row {
+      background: var(--bg-soft);
+      border-radius: var(--radius-md);
+      padding: 0.7rem 0.9rem;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #0F172A;
+      border-left: 5px solid var(--gold-border);
+    }
+
+    .oral-bomb {
+      background: var(--green-bg);
+      border: 2px solid var(--green-border);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.9rem;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--green-text);
+    }
+
+    .btn-quick-next {
+      background: #D97706;
+      color: #FFFFFF;
+      border: 2px solid #92400E;
+      font-size: 0.94rem;
+      padding: 0.75rem 1rem;
+      width: 100%;
+    }
+
+    .btn-quick-next:hover {
+      background: #B45309;
+    }
+
+    .cards-nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .btn-card-nav {
+      background: var(--bg-card);
+      border: 3px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 1rem;
+      min-height: 56px;
+      padding: 0.8rem 1rem;
+    }
+
+    .btn-card-nav:hover:not(:disabled) {
+      border-color: var(--brand-primary);
+      background: var(--brand-soft);
+    }
+
+    .btn-card-nav.primary-nav {
+      background: var(--brand-primary);
+      border-color: var(--brand-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-card-nav.primary-nav:hover:not(:disabled) {
+      background: #1D4ED8;
+    }
+
+    .btn-card-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       5. TAB 2: ARENA CASI REALI (10 ROUND)
+       ========================================================================== */
+    .arena-box {
+      background: var(--bg-card);
+      border: 3px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem 1.2rem;
+      box-shadow: var(--shadow-md);
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .arena-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .round-badge {
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: var(--brand-dark);
+      background: var(--brand-soft);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      border: 2px solid #93C5FD;
+    }
+
+    .combo-badge {
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: #9A3412;
+      background: var(--orange-bg);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      border: 2px solid var(--orange-border);
+      transition: transform 0.2s;
+    }
+
+    .combo-badge.pulse {
+      transform: scale(1.16);
+    }
+
+    .turbo-timer {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      background: #DC2626;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .turbo-timer.show {
+      display: inline-block;
+    }
+
+    .progress-rail {
+      width: 100%;
+      height: 12px;
+      background: var(--bg-soft);
+      border: 2px solid var(--border-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.35rem;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #2563EB, #16A34A);
+      transition: width 0.3s ease;
+    }
+
+    .challenge-type-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #6D28D9;
+      background: #EDE9FE;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .challenge-prompt {
+      background: var(--bg-soft);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1rem;
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: #0F172A;
+      text-align: center;
+      margin-bottom: 1.15rem;
+    }
+
+    .choices-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .choices-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .choice-btn {
+      background: #FFFFFF;
+      border: 3px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 0.98rem;
+      padding: 0.95rem 0.75rem;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      text-align: center;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--brand-primary);
+      background: var(--brand-soft);
+      transform: translateY(-2px);
+    }
+
+    .choice-btn.btn-true-style {
+      border-color: var(--green-border);
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+
+    .choice-btn.btn-false-style {
+      border-color: var(--orange-border);
+      background: var(--orange-bg);
+      color: var(--orange-text);
+    }
+
+    .choice-btn.correct {
+      background: var(--green-bg) !important;
+      border-color: var(--green-border) !important;
+      color: var(--green-text) !important;
+    }
+
+    .choice-btn.dodged {
+      background: #F1F5F9 !important;
+      border-color: #94A3B8 !important;
+      color: #64748B !important;
+      opacity: 0.65;
+    }
+
+    .arena-feedback {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-align: center;
+      display: none;
+    }
+
+    .arena-feedback.show {
+      display: block;
+      animation: popIn 0.2s ease;
+    }
+
+    .arena-feedback.win {
+      background: var(--green-bg);
+      border: 2px solid var(--green-border);
+      color: var(--green-text);
+    }
+
+    .arena-feedback.nudge {
+      background: var(--orange-bg);
+      border: 2px solid var(--orange-border);
+      color: var(--orange-text);
+    }
+
+    .btn-next-round {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      border: 3px solid var(--brand-dark);
+      padding: 0.85rem 1.5rem;
+      font-size: 1rem;
+      margin-top: 0.9rem;
+    }
+
+    .rank-box {
+      background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+      border: 3px solid var(--gold-border);
+      border-radius: var(--radius-xl);
+      padding: 1.35rem;
+      margin: 1rem 0;
+      text-align: center;
+    }
+
+    .score-report {
+      background: #0F172A;
+      color: #FDE68A;
+      padding: 0.95rem;
+      border-radius: var(--radius-md);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      text-align: left;
+      white-space: pre-wrap;
+      margin-bottom: 1rem;
+    }
+
+    /* ==========================================================================
+       6. TAB 3: MAPPA ORALE (4 ARGOMENTI + 3 BOX + MODALITÀ INTERROGAZIONE)
+       ========================================================================== */
+    .oral-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .topic-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.55rem;
+    }
+
+    .topic-step {
+      background: var(--bg-card);
+      border: 3px solid var(--border-subtle);
+      padding: 0.75rem 0.45rem;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      text-align: center;
+    }
+
+    .topic-step.active {
+      background: var(--brand-primary);
+      border-color: var(--brand-dark);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .topic-num {
+      font-size: 0.72rem;
+      font-weight: 900;
+      opacity: 0.85;
+    }
+
+    .topic-label {
+      font-size: 0.85rem;
+      font-weight: 900;
+    }
+
+    .three-boxes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .giant-box {
+      border-radius: var(--radius-xl);
+      padding: 1.25rem;
+      border: 3px solid;
+      cursor: pointer;
+      transition: transform 0.15s;
+      position: relative;
+      min-height: 130px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .giant-box:hover {
+      transform: translateY(-2px);
+    }
+
+    .box-sky {
+      background: var(--sky-bg);
+      border-color: var(--sky-border);
+      color: var(--sky-text);
+    }
+
+    .box-green {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+
+    .box-orange {
+      background: var(--orange-bg);
+      border-color: var(--orange-border);
+      color: var(--orange-text);
+    }
+
+    .gbox-head {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.4rem;
+      opacity: 0.85;
+    }
+
+    .gbox-val {
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+
+    .giant-box.hidden-mode .gbox-val {
+      background: rgba(15, 23, 42, 0.14);
+      color: transparent;
+      border-radius: 8px;
+      user-select: none;
+    }
+
+    .giant-box.hidden-mode::after {
+      content: '👁️ Tocca per svelare';
+      position: absolute;
+      bottom: 18px;
+      left: 20px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #0F172A;
+    }
+
+    .oral-speech-card {
+      background: var(--purple-bg);
+      border: 3px solid var(--purple-border);
+      border-radius: var(--radius-xl);
+      padding: 1.15rem 1.25rem;
+      color: var(--purple-text);
+    }
+
+    .oral-bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 0.85rem 1rem;
+    }
+
+    .btn-exam-toggle {
+      background: #0F172A;
+      color: #FFFFFF;
+      border: 2px solid #0F172A;
+      padding: 0.65rem 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-exam-toggle.active {
+      background: #D97706;
+      border-color: #92400E;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      background: #0F172A;
+      color: #FFFFFF;
+      border: 2px solid #F59E0B;
+      padding: 0.7rem 1.1rem;
+      border-radius: 14px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow-md);
+      transform: translateY(150%);
+      opacity: 0;
+      transition: all 0.22s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 720px) {
+      .topic-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 540px) {
+      .nav-tab { padding: 0.65rem 0.3rem; }
+      .tab-title { font-size: 0.8rem; }
+      .choices-2, .gate-btns { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       HEADER FISSO CON CONTATORE CARTE (0/4), XP E DOWNLOAD
+       ========================================================================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-box">
+        <div class="brand-logo">⚖️</div>
+        <div>
+          <div class="brand-title">STREET LAW // DIRITTO</div>
+          <div class="brand-tag">Libertà, Sanzioni e Poteri Legali • Nessuna lezione noiosa</div>
+        </div>
+      </div>
+
+      <div class="hud-bar">
+        <div class="hud-pill pill-cards">🃏 <span id="uiUnlocked">0</span>/7 Carte</div>
+        <div class="hud-pill pill-xp">⚡ <span id="uiXp">0</span> XP</div>
+        <button type="button" class="btn-download" onclick="downloadHtmlFile()">
+          ⬇️ Scarica diritto_basi.html
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       CONTENITORE PRINCIPALE
+       ========================================================================== -->
+  <main class="main-container">
+    <!-- Barra Autonomia & Selettore Relax / Turbo 60s -->
+    <div class="control-strip">
+      <div class="freedom-note">🕹️ Scegli tu da dove partire: sblocca le Carte Potere, gioca con i Casi Reali o prepara l'orale!</div>
+      <div class="mode-switch" role="group" aria-label="Modalità di gioco">
+        <button type="button" class="mode-btn active" id="btnModeRelax" onclick="setGameMode('relax')">
+          😎 Modalità Relax
+        </button>
+        <button type="button" class="mode-btn turbo" id="btnModeTurbo" onclick="setGameMode('turbo')">
+          ⏱️ Modalità Turbo 60s
+        </button>
+      </div>
+    </div>
+
+    <!-- Tab Bar Chiara in Alto -->
+    <nav class="nav-tabs" aria-label="Modalità principali">
+      <button type="button" class="nav-tab active" data-tab="cards" onclick="switchTab('cards')">
+        <span class="tab-title">🃏 CARTE POTERE (7)</span>
+        <span class="tab-sub">Una scheda alla volta</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="arena" onclick="switchTab('arena')">
+        <span class="tab-title">🎮 ARENA CASI REALI (10)</span>
+        <span class="tab-sub">Tu sei il Giudice</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="oral" onclick="switchTab('oral')">
+        <span class="tab-title">🗺️ MAPPA ORALE</span>
+        <span class="tab-sub">3 Box + Prova Interrogazione</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================================
+         TAB 1: CARTE POTERE (4 - UNA PER VOLTA)
+         ======================================================================== -->
+    <section id="panel-cards" class="view-panel active">
+      <div class="cards-stage">
+        <div class="cards-toolbar">
+          <span class="card-counter-pill" id="cardCounterPill">Carta 1 di 7</span>
+          <button type="button" class="btn-ghost" id="btnUnlockCurrent" onclick="unlockCurrentCard()">
+            🔓 Sblocca subito
+          </button>
+        </div>
+
+        <div class="deck-dots" id="deckDots" aria-label="Seleziona carta"></div>
+        <div id="singleCardSlot"></div>
+
+        <div class="cards-nav-row">
+          <button type="button" class="btn-card-nav" id="btnPrevCard" onclick="prevPowerCard()">
+            ⬅️ Precedente
+          </button>
+          <button type="button" class="btn-card-nav primary-nav" id="btnNextCard" onclick="nextPowerCard()">
+            Successiva ➡️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 2: ARENA CASI REALI (10 ROUND)
+         ======================================================================== -->
+    <section id="panel-arena" class="view-panel">
+      <div class="arena-box" id="arenaBox"></div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 3: MAPPA ORALE
+         ======================================================================== -->
+    <section id="panel-oral" class="view-panel">
+      <div class="oral-layout" id="oralLayout"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">⚡ Carta Sbloccata! +15 XP</div>
+
+  <script>
+    /* ==========================================================================
+       1. STATO GLOBALE
+       ========================================================================== */
+    const state = {
+      xp: 0,
+      currentCardIdx: 0,
+      unlockedCards: new Set(),
+      mode: 'relax',
+      roundIdx: 0,
+      combo: 0,
+      maxCombo: 0,
+      cleanHits: 0,
+      roundCleared: false,
+      roundHadMiss: false,
+      turboSeconds: 60,
+      turboTimerId: null,
+      turboExpired: false,
+      oralIdx: 0,
+      examHideMode: false,
+      revealedBoxes: new Set()
+    };
+
+    /* ==========================================================================
+       2. DATABASE CONTENUTI DALLE SLIDE (7 CARTE POTERE, ZERO MURI DI TESTO)
+       ========================================================================== */
+    const POWER_CARDS = [
+      {
+        id: 1,
+        era: 'SLIDE 1 • REGOLA BASE',
+        emoji: '🗽',
+        name: 'LIBERTÀ E I SUOI LIMITI',
+        gateQ: 'Di base sei libero o tutto è vietato?',
+        gateOpts: ['Sei LIBERO (il diritto limita solo se serve)', 'Tutto è vietato dalla legge'],
+        gateCorrect: 0,
+        pills: [
+          '🟢 Base: Parti sempre dalla LIBERTÀ (vestiti, musica, gusti)',
+          '🚫 Il diritto NON regola tutti gli aspetti della vita',
+          '🤝 Limiti: Servono solo per convivere senza pestarsi i piedi'
+        ],
+        bomb: '«Di base siamo liberi: il diritto limita la libertà solo per garantire la convivenza.»'
+      },
+      {
+        id: 2,
+        era: 'SLIDE 2 • VIOLAZIONI GRAVI',
+        emoji: '🚨',
+        name: 'FATTI ILLECITI E SANZIONI PENALI',
+        gateQ: 'Quando scatta una sanzione PENALE?',
+        gateOpts: ['Per le violazioni PIÙ GRAVI (reati)', 'Per un parcheggio sbagliato'],
+        gateCorrect: 0,
+        pills: [
+          '⚠️ Violare obblighi o divieti di legge = FATTO ILLECITO',
+          '🔴 SANZIONE PENALE: Scatta per i reati più gravi (es. furto, aggressione)',
+          '⚖️ Conseguenza: Processo penale e pene severe (fino al carcere)'
+        ],
+        bomb: '«Violare una norma è un fatto illecito: per i reati più gravi scattano le sanzioni penali.»'
+      },
+      {
+        id: 3,
+        era: 'SLIDE 2 • MULTE E DANNI',
+        emoji: '💸',
+        name: 'SANZIONI AMMINISTRATIVE E CIVILI',
+        gateQ: 'Se rompi per sbaglio il telefono di un amico, che sanzione scatta?',
+        gateOpts: ['Sanzione CIVILE (risarcimento)', 'Sanzione PENALE (carcere)'],
+        gateCorrect: 0,
+        pills: [
+          '🟡 AMMINISTRATIVA: Violazioni meno gravi (es. multa senza casco sullo scooter)',
+          '🔵 CIVILE: Obbligo di RISARCIMENTO se fai un danno ad altri',
+          '🛠️ Esempio Civile: Rompi lo smartphone a un compagno → devi ripagarlo'
+        ],
+        bomb: '«Le sanzioni amministrative puniscono infrazioni lievi con multe; quelle civili obbligano a risarcire i danni.»'
+      },
+      {
+        id: 4,
+        era: 'SLIDE 3 • SOGGETTI DI DIRITTO',
+        emoji: '🧬',
+        name: 'LE PERSONE FISICHE',
+        gateQ: 'Oggi tutti gli esseri umani sono...',
+        gateOpts: ['Persone fisiche (soggetti con diritti)', 'Oggetti posseduti da altri'],
+        gateCorrect: 0,
+        pills: [
+          '👤 Oggi: OGNI essere umano è una PERSONA FISICA',
+          '⛓️ Passato: Con la schiavitù alcuni erano trattati come OGGETTI',
+          '🛡️ Tutela: Nessuno può più essere proprietà di un altro essere umano'
+        ],
+        bomb: '«Oggi tutti gli esseri umani sono persone fisiche, mentre in passato gli schiavi erano considerati oggetti.»'
+      },
+      {
+        id: 5,
+        era: 'SLIDE 4 • POTERE DA SUBITO (0 ANNI)',
+        emoji: '👶',
+        name: 'LA CAPACITÀ GIURIDICA',
+        gateQ: 'Quando si acquista la Capacità Giuridica?',
+        gateOpts: ['Dalla NASCITA (0 anni)', 'Solo a 18 anni'],
+        gateCorrect: 0,
+        pills: [
+          '🎁 Quando: Si acquista al momento della NASCITA',
+          '📜 Significato: Essere titolari di DIRITTI e DOVERI',
+          '🏠 Esempio: Anche un neonato o un 14enne può ereditare una casa'
+        ],
+        bomb: '«Le persone fisiche hanno la capacità giuridica dalla nascita, cioè sono titolari di diritti e doveri.»'
+      },
+      {
+        id: 6,
+        era: 'SLIDE 4 • POTERE DEI 18 ANNI',
+        emoji: '🔞',
+        name: 'LA CAPACITÀ DI AGIRE',
+        gateQ: 'A che età sblocchi la Capacità di Agire?',
+        gateOpts: ['Al compimento dei 18 ANNI', 'Appena nato'],
+        gateCorrect: 0,
+        pills: [
+          '🎂 Quando: Si sblocca al compimento del 18° anno di età',
+          '✍️ Significato: Poter compiere atti giuridicamente validi DA SOLI',
+          '🏍️ Esempio: A 14 anni servono i genitori; a 18 anni compri uno scooter o firmi contratti da solo'
+        ],
+        bomb: '«La capacità di agire si acquista a 18 anni ed è l’idoneità a compiere atti giuridicamente validi da soli.»'
+      },
+      {
+        id: 7,
+        era: 'SFIDA BOSS • CONFRONTO RAPIDO',
+        emoji: '⚡',
+        name: 'GIURIDICA vs DI AGIRE (14 vs 18 ANNI)',
+        gateQ: 'A 14 anni hai già la Capacità Giuridica?',
+        gateOpts: ['SÌ, ce l’hai dalla nascita!', 'NO, non hai nessun diritto'],
+        gateCorrect: 0,
+        pills: [
+          '0️⃣ Nascita = CAPACITÀ GIURIDICA → Hai diritti (es. nome, salute, proprietà)',
+          '1️⃣8️⃣ 18 Anni = CAPACITÀ DI AGIRE → Usi i tuoi diritti da solo (firme, acquisti)',
+          '🔑 Trucco Orale: "Giuridica = AVERE diritti; di Agire = USARE i diritti"'
+        ],
+        bomb: '«A 14 anni ho già la capacità giuridica dalla nascita, ma dovrò aspettare i 18 anni per la capacità di agire.»'
+      }
+    ];
+
+    const ARENA_ROUNDS = [
+      {
+        type: 'case',
+        badge: 'CASO 1/10 • 🗽 LIBERTÀ O DIRITTO?',
+        prompt: '«Decidi di tingerti i capelli di verde fluo. La legge te lo vieta?»',
+        options: [
+          { label: '😎 No, sei libero! Il diritto non regola tutto', ok: true },
+          { label: '🚨 Sì, scatta una sanzione penale', ok: false }
+        ],
+        hint: 'Il diritto non regola tutti gli aspetti della vita: di base sei libero!'
+      },
+      {
+        type: 'case',
+        badge: 'CASO 2/10 • 🚦 CHE SANZIONE SCATTA?',
+        prompt: '«Parcheggi lo scooter in divieto di sosta e prendi una multa.»',
+        options: [
+          { label: '🔴 Sanzione Penale', ok: false },
+          { label: '🟡 Sanzione Amministrativa', ok: true },
+          { label: '🔵 Sanzione Civile', ok: false }
+        ],
+        hint: 'Per le violazioni meno gravi (come una multa) c’è la sanzione amministrativa!'
+      },
+      {
+        type: 'case',
+        badge: 'CASO 3/10 • 📱 CHE SANZIONE SCATTA?',
+        prompt: '«Per sbaglio fai cadere e rompi lo smartphone nuovo di un compagno.»',
+        options: [
+          { label: '🔵 Sanzione Civile (Risarcimento)', ok: true },
+          { label: '🔴 Sanzione Penale', ok: false },
+          { label: '🟡 Sanzione Amministrativa', ok: false }
+        ],
+        hint: 'Quando causi un danno ad altri devi risarcirlo: è una sanzione civile!'
+      },
+      {
+        type: 'case',
+        badge: 'CASO 4/10 • 🚨 CHE SANZIONE SCATTA?',
+        prompt: '«Qualcuno ruba una moto o aggredisce una persona (violazione grave).»',
+        options: [
+          { label: '🟡 Sanzione Amministrativa', ok: false },
+          { label: '🔴 Sanzione Penale', ok: true },
+          { label: '🔵 Sanzione Civile', ok: false }
+        ],
+        hint: 'Per i reati più gravi intervengono le sanzioni penali!'
+      },
+      {
+        type: 'tf',
+        badge: 'CASO 5/10 • ⚡ VERO O TRAPPOLA?',
+        prompt: '«Hai 14 anni: hai già la CAPACITÀ GIURIDICA.»',
+        isTrue: true,
+        hint: 'È VERO! La capacità giuridica (essere titolari di diritti e doveri) si ha fin dalla nascita!'
+      },
+      {
+        type: 'tf',
+        badge: 'CASO 6/10 • ⚡ VERO O TRAPPOLA?',
+        prompt: '«A 15 anni puoi andare da solo in concessionaria e firmare il contratto per comprare un’auto.»',
+        isTrue: false,
+        hint: 'È una TRAPPOLA! Per compiere atti giuridicamente validi da solo serve la capacità di agire (18 anni).'
+      },
+      {
+        type: 'case',
+        badge: 'CASO 7/10 • 🧬 CHI È?',
+        prompt: '«Nel linguaggio giuridico attuale, come viene definito ogni essere umano?»',
+        options: [
+          { label: '👤 Persona fisica', ok: true },
+          { label: '📦 Oggetto giuridico', ok: false }
+        ],
+        hint: 'Oggi tutti gli esseri umani sono definiti "persone fisiche"!'
+      },
+      {
+        type: 'case',
+        badge: 'CASO 8/10 • ⛓️ STORIA & DIRITTO',
+        prompt: '«In passato, quando esisteva la schiavitù, gli schiavi erano considerati...»',
+        options: [
+          { label: '👑 Soggetti con capacità di agire', ok: false },
+          { label: '📦 Oggetti posseduti da altri', ok: true }
+        ],
+        hint: 'Finché è esistita la schiavitù, quegli esseri umani non erano soggetti ma oggetti!'
+      },
+      {
+        type: 'case',
+        badge: 'CASO 9/10 • 🤝 PERCHÉ ESISTONO LE LEGGI?',
+        prompt: '«Qual è lo scopo principale delle norme giuridiche?»',
+        options: [
+          { label: '🤝 Rendere possibile la convivenza tra persone', ok: true },
+          { label: '🔒 Togliere ogni tipo di libertà', ok: false }
+        ],
+        hint: 'Le norme pongono limiti solo in un’ottica di costi e benefici per convivere!'
+      },
+      {
+        type: 'case',
+        badge: 'CASO 10/10 • 🏆 BOSS FINALE',
+        prompt: '«Un neonato riceve in eredità una casa dai nonni. Può esserne proprietario?»',
+        options: [
+          { label: '✅ Sì, perché ha capacità giuridica dalla nascita', ok: true },
+          { label: '❌ No, deve aspettare i 18 anni per avere diritti', ok: false }
+        ],
+        hint: 'Esatto! Ha capacità giuridica dalla nascita (può avere diritti), anche se fino ai 18 anni agiscono i genitori per lui.'
+      }
+    ];
+
+    const ORAL_TOPICS = [
+      {
+        num: 'PUNTO 1',
+        name: 'Libertà e Limiti',
+        emoji: '🗽',
+        box1: 'Di base sei LIBERO di fare ciò che vuoi',
+        box2: 'Il diritto mette limiti solo per convivere',
+        box3: 'Esempio 14 anni: Scegli tu vestiti e musica (libertà), ma non puoi mettere le casse a palla alle 2 di notte (limite)',
+        speech: '«Di base siamo liberi: per esempio posso scegliere come vestirmi o che musica ascoltare, ma il diritto mette dei limiti per non disturbare o danneggiare gli altri.»'
+      },
+      {
+        num: 'PUNTO 2',
+        name: 'Fatti Illeciti e Sanzioni',
+        emoji: '🚨',
+        box1: 'Violare una legge = FATTO ILLECITO',
+        box2: '3 sanzioni: Penale (grave), Amministrativa (multa), Civile (risarcimento)',
+        box3: 'Esempi 14 anni: 🟡 Senza casco sullo scooter → multa (amministrativa) • 🔵 Rompi il telefono a un amico → glielo ripaghi (civile)',
+        speech: '«Chi viola una regola compie un fatto illecito: se vai senza casco prendi una multa amministrativa, se rompi il telefono a un compagno devi risarcirlo con una sanzione civile, mentre per reati gravi c’è quella penale.»'
+      },
+      {
+        num: 'PUNTO 3',
+        name: 'Persone Fisiche',
+        emoji: '🧬',
+        box1: 'Oggi OGNI essere umano = PERSONA FISICA',
+        box2: 'In passato gli schiavi erano considerati OGGETTI',
+        box3: 'Esempio 14 anni: Tu sei un soggetto con diritti e dignità, nessuno può possederti o trattarti come una cosa',
+        speech: '«Oggi ogni essere umano è una persona fisica, cioè un soggetto con diritti; in passato invece con la schiavitù le persone erano trattate come oggetti.»'
+      },
+      {
+        num: 'PUNTO 4',
+        name: 'Le Due Capacità',
+        emoji: '🔓',
+        box1: 'CAPACITÀ GIURIDICA = dalla NASCITA (hai diritti)',
+        box2: 'CAPACITÀ DI AGIRE = a 18 ANNI (agisci da solo)',
+        box3: 'Esempi 14 anni: Puoi avere una casa intestata dalla nascita, ma per comprare una moto o firmare un contratto da solo devi aspettare i 18 anni',
+        speech: '«La capacità giuridica ce l’abbiamo dalla nascita e significa avere diritti; la capacità di agire si sblocca a 18 anni e serve per firmare contratti validi da soli, come comprare uno scooter.»'
+      }
+    ];
+
+    /* ==========================================================================
+       3. HUD, TOAST, NAVIGAZIONE & MODALITÀ RELAX / TURBO 60s
+       ========================================================================== */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function addXP(points, msg) {
+      state.xp += points;
+      document.getElementById('uiXp').textContent = state.xp;
+      showToast(msg || `⚡ +${points} XP!`);
+    }
+
+    function updateCardsCounter() {
+      document.getElementById('uiUnlocked').textContent = state.unlockedCards.size;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.view-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === `panel-${tabName}`);
+      });
+
+      if (tabName === 'arena' && state.mode === 'turbo' && state.roundIdx < ARENA_ROUNDS.length && !state.turboExpired) {
+        startTurboTimer();
+      } else {
+        stopTurboTimer();
+      }
+    }
+
+    function setGameMode(newMode) {
+      state.mode = newMode;
+      document.getElementById('btnModeRelax').classList.toggle('active', newMode === 'relax');
+      document.getElementById('btnModeTurbo').classList.toggle('active', newMode === 'turbo');
+
+      if (newMode === 'turbo') {
+        state.turboExpired = false;
+        showToast('⏱️ Modalità Turbo 60s attivata!');
+        if (document.getElementById('panel-arena').classList.contains('active')) {
+          startTurboTimer();
+        }
+      } else {
+        stopTurboTimer();
+        state.turboExpired = false;
+        showToast('😎 Modalità Relax: nessuna fretta!');
+      }
+      renderArena();
+    }
+
+    function startTurboTimer() {
+      stopTurboTimer();
+      state.turboSeconds = 60;
+      state.turboExpired = false;
+      state.turboTimerId = setInterval(() => {
+        state.turboSeconds--;
+        const badge = document.getElementById('turboTimerBadge');
+        if (badge) badge.textContent = `⏱️ ${state.turboSeconds}s`;
+        if (state.turboSeconds <= 0) {
+          stopTurboTimer();
+          state.turboExpired = true;
+          renderArena();
+        }
+      }, 1000);
+    }
+
+    function stopTurboTimer() {
+      if (state.turboTimerId) {
+        clearInterval(state.turboTimerId);
+        state.turboTimerId = null;
+      }
+    }
+
+    /* ==========================================================================
+       4. TAB 1: CARTE POTERE (UNA SOLA SCHEDA ALLA VOLTA)
+       ========================================================================== */
+    function renderDeck() {
+      const idx = state.currentCardIdx;
+      const total = POWER_CARDS.length;
+      const card = POWER_CARDS[idx];
+      const isUnlocked = state.unlockedCards.has(card.id);
+
+      document.getElementById('cardCounterPill').textContent = `Carta ${idx + 1} di ${total}`;
+
+      const unlockBtn = document.getElementById('btnUnlockCurrent');
+      if (isUnlocked) {
+        unlockBtn.textContent = '⭐ Carta già sbloccata';
+        unlockBtn.disabled = true;
+      } else {
+        unlockBtn.textContent = '🔓 Sblocca subito';
+        unlockBtn.disabled = false;
+      }
+
+      document.getElementById('deckDots').innerHTML = POWER_CARDS.map((item, i) => {
+        const unlocked = state.unlockedCards.has(item.id);
+        const current = i === idx;
+        const canReach = i <= idx || unlocked || (i > 0 && state.unlockedCards.has(POWER_CARDS[i - 1].id));
+        return `
+          <button
+            type="button"
+            class="deck-dot ${unlocked ? 'unlocked' : ''} ${current ? 'current' : ''}"
+            title="${canReach ? `${i + 1}. ${item.name}` : 'Sblocca prima le carte precedenti'}"
+            ${canReach ? '' : 'disabled style="opacity:0.45; cursor:not-allowed;"'}
+            onclick="goToPowerCard(${i})"
+          >
+            ${unlocked ? '⭐' : '🔒'} ${i + 1}
+          </button>
+        `;
+      }).join('');
+
+      const isLastCard = idx === total - 1;
+      document.getElementById('singleCardSlot').innerHTML = `
+        <article class="power-card ${isUnlocked ? 'unlocked' : ''}" id="pcard-${card.id}">
+          <div>
+            <div class="pcard-top">
+              <span class="pcard-era">${card.era}</span>
+              <span class="pcard-status">${isUnlocked ? '⭐ SBLOCCATA' : '🔒 BLOCCATA'}</span>
+            </div>
+            <div class="pcard-hero" style="margin-top:0.8rem;">
+              <div class="pcard-avatar">${card.emoji}</div>
+              <h3 class="pcard-name">${card.name}</h3>
+            </div>
+          </div>
+
+          ${isUnlocked ? `
+            <div class="pills-stack">
+              ${card.pills.map(p => `<div class="stat-pill-row">${p}</div>`).join('')}
+            </div>
+            <div class="oral-bomb">🗣️ Frase-Bomba Orale: ${card.bomb}</div>
+            <button type="button" class="btn-quick-next" onclick="${isLastCard ? "switchTab('arena')" : 'nextPowerCard()'}">
+              ${isLastCard ? '🎮 Vai all’Arena Casi Reali (10 Round) ➡️' : 'Vai alla prossima carta ➡️'}
+            </button>
+          ` : `
+            <div class="unlock-gate">
+              <div class="gate-q">⚡ ${card.gateQ}</div>
+              <div class="gate-btns">
+                ${card.gateOpts.map((opt, optIndex) => `
+                  <button type="button" class="gate-opt" onclick="tryUnlockCard(${card.id}, ${optIndex})">
+                    ${opt}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="gate-nudge" id="nudge-${card.id}">Quasi! Prova l'altro pulsante 😉</div>
+            </div>
+          `}
+        </article>
+      `;
+
+      document.getElementById('btnPrevCard').disabled = idx === 0;
+      const nextBtn = document.getElementById('btnNextCard');
+      nextBtn.disabled = !isUnlocked;
+      nextBtn.textContent = isUnlocked
+        ? (isLastCard ? 'Arena Casi 🎮' : 'Successiva ➡️')
+        : '🔒 Sblocca prima';
+    }
+
+    function prevPowerCard() {
+      if (state.currentCardIdx > 0) {
+        state.currentCardIdx--;
+        renderDeck();
+      }
+    }
+
+    function nextPowerCard() {
+      const currentCard = POWER_CARDS[state.currentCardIdx];
+      if (!currentCard || !state.unlockedCards.has(currentCard.id)) {
+        showToast('🔒 Sblocca prima questa carta per andare avanti!');
+        return;
+      }
+      if (state.currentCardIdx < POWER_CARDS.length - 1) {
+        state.currentCardIdx++;
+        renderDeck();
+      } else {
+        switchTab('arena');
+      }
+    }
+
+    function goToPowerCard(index) {
+      const targetCard = POWER_CARDS[index];
+      if (!targetCard) return;
+      const canReach = index <= state.currentCardIdx ||
+        state.unlockedCards.has(targetCard.id) ||
+        (index > 0 && state.unlockedCards.has(POWER_CARDS[index - 1].id));
+      if (!canReach) {
+        showToast('🔒 Sblocca prima le carte precedenti!');
+        return;
+      }
+      state.currentCardIdx = index;
+      renderDeck();
+    }
+
+    function tryUnlockCard(cardId, optIdx) {
+      const card = POWER_CARDS.find(c => c.id === cardId);
+      if (!card) return;
+      if (optIdx === card.gateCorrect) {
+        state.unlockedCards.add(cardId);
+        updateCardsCounter();
+        addXP(20, `🃏 Potere "${card.name}" Sbloccato! +20 XP`);
+        renderDeck();
+      } else {
+        const nudge = document.getElementById(`nudge-${cardId}`);
+        if (nudge) nudge.style.display = 'block';
+      }
+    }
+
+    function unlockCurrentCard() {
+      const card = POWER_CARDS[state.currentCardIdx];
+      if (!card || state.unlockedCards.has(card.id)) return;
+      state.unlockedCards.add(card.id);
+      updateCardsCounter();
+      renderDeck();
+      showToast(`🔓 Carta "${card.name}" sbloccata!`);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('panel-cards').classList.contains('active')) return;
+      if (e.key === 'ArrowLeft') prevPowerCard();
+      if (e.key === 'ArrowRight') nextPowerCard();
+    });
+
+    /* ==========================================================================
+       5. TAB 2: ARENA CASI REALI (10 ROUND + COMBO STREAK)
+       ========================================================================== */
+    function renderArena() {
+      const box = document.getElementById('arenaBox');
+      const total = ARENA_ROUNDS.length;
+
+      if (state.turboExpired && state.roundIdx < total) {
+        box.innerHTML = `
+          <div style="text-align:center; padding:1rem;">
+            <div style="font-size:3rem;">⏱️</div>
+            <h2 style="font-size:1.45rem; font-weight:900; margin:0.4rem 0;">Tempo Scaduto nella Turbo 60s!</h2>
+            <p style="color:var(--text-muted); font-weight:700; margin-bottom:1.15rem;">
+              Sei arrivato al Caso ${state.roundIdx + 1}/10. Riprova oppure passa alla Modalità Relax!
+            </p>
+            <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+              <button type="button" class="btn-next-round" style="margin:0;" onclick="restartArena()">🔄 Riprova 60s</button>
+              <button type="button" class="btn-ghost" onclick="setGameMode('relax')">😎 Continua in Relax</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.roundIdx >= total) {
+        renderArenaFinish(box);
+        return;
+      }
+
+      const r = ARENA_ROUNDS[state.roundIdx];
+      const pct = Math.round((state.roundIdx / total) * 100);
+
+      let controlsHtml = '';
+      if (r.type === 'case') {
+        const gridClass = r.options.length === 2 ? 'choices-2' : 'choices-3';
+        controlsHtml = `
+          <div class="${gridClass}">
+            ${r.options.map((opt, idx) => `
+              <button type="button" class="choice-btn" id="cbtn-${idx}" ${state.roundCleared ? 'disabled' : ''} onclick="handleChoiceOption(${idx})">
+                ${opt.label}
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (r.type === 'tf') {
+        controlsHtml = `
+          <div class="choices-2">
+            <button type="button" class="choice-btn btn-true-style" id="cbtn-true" ${state.roundCleared ? 'disabled' : ''} onclick="handleChoiceTF(true)">
+              ✅ VERO
+            </button>
+            <button type="button" class="choice-btn btn-false-style" id="cbtn-false" ${state.roundCleared ? 'disabled' : ''} onclick="handleChoiceTF(false)">
+              ❌ TRAPPOLA!
+            </button>
+          </div>
+        `;
+      }
+
+      box.innerHTML = `
+        <div class="arena-hud">
+          <span class="round-badge">CASO ${state.roundIdx + 1} / ${total}</span>
+          <span class="turbo-timer ${state.mode === 'turbo' ? 'show' : ''}" id="turboTimerBadge">⏱️ ${state.turboSeconds}s</span>
+          <span class="combo-badge ${state.combo >= 2 ? 'pulse' : ''}">🔥 Combo x${Math.max(1, state.combo)}</span>
+        </div>
+
+        <div class="progress-rail">
+          <div class="progress-bar" style="width:${pct}%;"></div>
+        </div>
+
+        <div style="text-align:center;">
+          <span class="challenge-type-tag">${r.badge}</span>
+          <div class="challenge-prompt">${r.prompt}</div>
+        </div>
+
+        ${controlsHtml}
+
+        <div class="arena-feedback" id="arenaFb"></div>
+
+        ${state.roundCleared ? `
+          <div style="text-align:center;">
+            <button type="button" class="btn-next-round" onclick="nextArenaRound()">
+              ${state.roundIdx === total - 1 ? '🏆 VEDI VERDETTO FINALE' : 'PROSSIMO CASO ➡️'}
+            </button>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function handleChoiceOption(idx) {
+      if (state.roundCleared) return;
+      const r = ARENA_ROUNDS[state.roundIdx];
+      const chosen = r.options[idx];
+
+      if (chosen.ok) {
+        onRoundWin(`cbtn-${idx}`, r.hint);
+      } else {
+        onRoundMiss(`cbtn-${idx}`, r.hint);
+      }
+    }
+
+    function handleChoiceTF(val) {
+      if (state.roundCleared) return;
+      const r = ARENA_ROUNDS[state.roundIdx];
+      const btnId = val ? 'cbtn-true' : 'cbtn-false';
+
+      if (val === r.isTrue) {
+        onRoundWin(btnId, r.hint);
+      } else {
+        onRoundMiss(btnId, r.hint);
+      }
+    }
+
+    function onRoundWin(btnId, infoText) {
+      state.roundCleared = true;
+      state.combo++;
+      if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+      if (!state.roundHadMiss) state.cleanHits++;
+
+      const bonus = state.combo >= 3 ? 20 : 10;
+      addXP(bonus, state.combo >= 2 ? `🔥 Combo x${state.combo}! +${bonus} XP` : `⚖️ Sentenza giusta! +${bonus} XP`);
+
+      renderArena();
+      const btn = document.getElementById(btnId);
+      if (btn) btn.classList.add('correct');
+      const fb = document.getElementById('arenaFb');
+      fb.className = 'arena-feedback show win';
+      fb.textContent = `💥 Esatto! ${infoText}`;
+    }
+
+    function onRoundMiss(btnId, hintText) {
+      state.combo = 0;
+      state.roundHadMiss = true;
+      const btn = document.getElementById(btnId);
+      if (btn) {
+        btn.classList.add('dodged');
+        btn.disabled = true;
+      }
+      const fb = document.getElementById('arenaFb');
+      fb.className = 'arena-feedback show nudge';
+      fb.textContent = `🛡️ Riprova! Indizio: ${hintText}`;
+    }
+
+    function nextArenaRound() {
+      state.roundIdx++;
+      state.roundCleared = false;
+      state.roundHadMiss = false;
+      renderArena();
+    }
+
+    function restartArena() {
+      state.roundIdx = 0;
+      state.combo = 0;
+      state.maxCombo = 0;
+      state.cleanHits = 0;
+      state.roundCleared = false;
+      state.roundHadMiss = false;
+      state.turboExpired = false;
+      if (state.mode === 'turbo') startTurboTimer();
+      renderArena();
+    }
+
+    function renderArenaFinish(box) {
+      stopTurboTimer();
+      let rankTitle = '⚖️ Difensore dei Diritti';
+      if (state.cleanHits >= 9) rankTitle = '👑 Giudice Supremo della Strada';
+      else if (state.cleanHits >= 7) rankTitle = '🛡️ Esperto di Street Law';
+
+      const dateStr = new Date().toLocaleDateString('it-IT');
+      const report =
+`=== STREET LAW • RISULTATO DIRITTO ===
+Data: ${dateStr}
+Grado: ${rankTitle}
+Casi risolti al 1° colpo: ${state.cleanHits}/10
+Combo Massima: x${Math.max(1, state.maxCombo)}
+Carte Potere Sbloccate: ${state.unlockedCards.size}/7
+Punti XP Totali: ${state.xp} XP
+======================================`;
+
+      box.innerHTML = `
+        <div style="text-align:center;">
+          <div style="font-size:3.2rem;">🏆</div>
+          <h2 style="font-size:1.45rem; font-weight:900; margin-top:0.3rem;">ARENA CASI REALI COMPLETATA!</h2>
+
+          <div class="rank-box">
+            <div style="font-size:0.78rem; font-weight:900; text-transform:uppercase; color:var(--gold-text);">Grado Sbloccato</div>
+            <div style="font-size:1.45rem; font-weight:900; color:#0F172A; margin:0.25rem 0;">${rankTitle}</div>
+            <div style="font-size:0.88rem; font-weight:800; color:var(--gold-text);">
+              10/10 Casi • Combo Max x${Math.max(1, state.maxCombo)} • ${state.xp} XP
+            </div>
+          </div>
+
+          <pre id="arenaReportText" class="score-report">${report}</pre>
+
+          <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="btn-download" style="min-height:52px; font-size:0.92rem; padding:0.75rem 1.2rem;" onclick="copyArenaReport()">
+              📋 Copia punteggio per il prof
+            </button>
+            <button type="button" class="btn-next-round" style="margin:0;" onclick="switchTab('oral')">
+              🗺️ Vai alla Mappa Orale
+            </button>
+            <button type="button" class="btn-ghost" style="min-height:52px;" onclick="restartArena()">
+              🔄 Rigioca Arena
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function copyArenaReport() {
+      const text = document.getElementById('arenaReportText').textContent;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('📋 Punteggio copiato negli appunti!');
+      } catch (e) {
+        showToast('Seleziona e copia il riquadro nero');
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* ==========================================================================
+       6. TAB 3: MAPPA ORALE (4 ARGOMENTI + 3 BOX + PROVA INTERROGAZIONE)
+       ========================================================================== */
+    function selectOralTopic(idx) {
+      state.oralIdx = idx;
+      state.revealedBoxes = new Set();
+      renderOral();
+    }
+
+    function toggleExamHideMode() {
+      state.examHideMode = !state.examHideMode;
+      state.revealedBoxes = new Set();
+      renderOral();
+    }
+
+    function revealBox(boxKey) {
+      if (!state.examHideMode) return;
+      state.revealedBoxes.add(boxKey);
+      renderOral();
+    }
+
+    function renderOral() {
+      const layout = document.getElementById('oralLayout');
+      const st = ORAL_TOPICS[state.oralIdx];
+
+      const hide1 = state.examHideMode && !state.revealedBoxes.has('b1');
+      const hide2 = state.examHideMode && !state.revealedBoxes.has('b2');
+      const hide3 = state.examHideMode && !state.revealedBoxes.has('b3');
+
+      const topicBarHtml = ORAL_TOPICS.map((item, i) => `
+        <button type="button" class="topic-step ${i === state.oralIdx ? 'active' : ''}" onclick="selectOralTopic(${i})">
+          <span class="topic-num">${item.num}</span>
+          <span class="topic-label">${item.emoji} ${item.name}</span>
+        </button>
+      `).join('');
+
+      layout.innerHTML = `
+        <div class="topic-bar">${topicBarHtml}</div>
+
+        <div class="three-boxes">
+          <div class="giant-box box-sky ${hide1 ? 'hidden-mode' : ''}" onclick="revealBox('b1')">
+            <div class="gbox-head">🔑 CONCETTO 1 • L'IDEA BASE</div>
+            <div class="gbox-val">${st.box1}</div>
+          </div>
+
+          <div class="giant-box box-green ${hide2 ? 'hidden-mode' : ''}" onclick="revealBox('b2')">
+            <div class="gbox-head">⚡ CONCETTO 2 • LA REGOLA</div>
+            <div class="gbox-val">${st.box2}</div>
+          </div>
+
+          <div class="giant-box box-orange ${hide3 ? 'hidden-mode' : ''}" onclick="revealBox('b3')">
+            <div class="gbox-head">🎯 CONCETTO 3 • ESEMPIO REALE (14 ANNI)</div>
+            <div class="gbox-val">${st.box3}</div>
+          </div>
+        </div>
+
+        <div class="oral-speech-card">
+          <div style="font-size:0.78rem; font-weight:900; text-transform:uppercase; margin-bottom:0.3rem; opacity:0.85;">
+            🗣️ Frase Guida pronta da dire all'interrogazione:
+          </div>
+          <div style="font-size:1.05rem; font-weight:900;">${st.speech}</div>
+        </div>
+
+        <div class="oral-bottom-bar">
+          <div style="display:flex; gap:0.5rem;">
+            <button type="button" class="btn-ghost" ${state.oralIdx === 0 ? 'disabled style="opacity:0.4;"' : ''} onclick="selectOralTopic(${state.oralIdx - 1})">
+              ⬅️ Punto Prima
+            </button>
+            <button type="button" class="btn-ghost" ${state.oralIdx === ORAL_TOPICS.length - 1 ? 'disabled style="opacity:0.4;"' : ''} onclick="selectOralTopic(${state.oralIdx + 1})">
+              Punto Dopo ➡️
+            </button>
+          </div>
+
+          <button type="button" class="btn-exam-toggle ${state.examHideMode ? 'active' : ''}" onclick="toggleExamHideMode()">
+            ${state.examHideMode ? '👁️ Mostra tutto (Disattiva prova)' : '👁️ Modalità Interrogazione (Nascondi parole chiave)'}
+          </button>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       7. DOWNLOAD DIRETTO DEL FILE DIRITTO_BASI.HTML PER GITHUB
+       ========================================================================== */
+    function downloadHtmlFile() {
+      try {
+        const htmlSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'diritto_basi.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('⬇️ File diritto_basi.html scaricato!');
+      } catch (e) {
+        showToast('Usa Ctrl+S (o Cmd+S) per salvare la pagina');
+      }
+    }
+
+    /* ==========================================================================
+       8. INIZIALIZZAZIONE
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDeck();
+      renderArena();
+      renderOral();
+    });
+  </script>
+</body>
+</html>
